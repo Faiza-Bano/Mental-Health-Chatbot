@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}Stress Management - Mental Health Chatbot{% endblock %}
+
+{% block content %}
+<!-- ============ HERO SECTION ============ -->
+<section class="text-white position-relative" style="background: var(--gradient); padding: 6rem 0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="badge bg-white mb-4 px-4 py-2" style="color: var(--primary);">
+                    <i class="bi bi-lightning-fill"></i> Stress Management
+                </span>
+                <h1 class="display-3 fw-bold mb-4">Take Control of Stress</h1>
+                <p class="lead mb-4 opacity-90" style="font-size: 1.25rem;">
+                    Stress is part of life, but it doesn't have to control you. 
+                    Learn practical ways to manage pressure and find calm.
+                </p>
+                <a href="/chat" class="btn btn-light btn-lg px-5 py-3 shadow-lg">
+                    <i class="bi bi-chat-dots-fill"></i> Get Help Now
+                </a>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <img src="https://media.istockphoto.com/id/2173626734/vector/man-in-rush-juggling-tangled-mess-conveys-stress-and-heavy-workload-suitable-for-business.jpg?s=612x612&w=0&k=20&c=2IFUZ7mOtDnE968AK70UhvJDNh1zleYZUOLYukoevuI=""
+                     alt="Stress relief and calm" 
+                     class="img-fluid rounded-4 shadow-lg"
+                     style="border: 6px solid rgba(255,255,255,0.2);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ WHAT IS STRESS ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <img src="https://media.istockphoto.com/id/625738384/photo/burnout-is-killing-his-career.jpg?s=612x612&w=0&k=20&c=wjwtV3Jdhalcl37piCHZ8LolGWHWpPiTgR5q5JgxMQE="
+                     alt="Understanding stress" 
+                     class="img-fluid rounded-4 shadow">
+            </div>
+            <div class="col-lg-6">
+                <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Understanding</span>
+                <h2 class="display-5 fw-bold mb-4 text-gradient">What is Stress?</h2>
+                <p class="lead text-muted mb-4">
+                    Stress is your body's response to any demand or challenge. Some stress is normal and 
+                    can even be motivating, but chronic stress can harm your health.
+                </p>
+                <div class="d-flex align-items-start mb-3">
+                    <div class="rounded-circle p-2 me-3" style="background: rgba(99, 102, 241, 0.1);">
+                        <i class="bi bi-check-circle-fill" style="color: var(--accent);"></i>
+                    </div>
+                    <p class="mb-0">Acute stress: Short-term, like before a presentation</p>
+                </div>
+                <div class="d-flex align-items-start mb-3">
+                    <div class="rounded-circle p-2 me-3" style="background: rgba(99, 102, 241, 0.1);">
+                        <i class="bi bi-check-circle-fill" style="color: var(--accent);"></i>
+                    </div>
+                    <p class="mb-0">Chronic stress: Long-term, from ongoing pressures</p>
+                </div>
+                <div class="d-flex align-items-start">
+                    <div class="rounded-circle p-2 me-3" style="background: rgba(99, 102, 241, 0.1);">
+                        <i class="bi bi-check-circle-fill" style="color: var(--accent);"></i>
+                    </div>
+                    <p class="mb-0">Manageable with the right techniques and support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SOURCES OF STRESS ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Common Triggers</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Where Does Stress Come From?</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-lift text-center">
+                    <div class="rounded-circle d-inline-flex p-4 mb-3 mx-auto" style="background: rgba(239, 68, 68, 0.1);">
+                        <i class="bi bi-briefcase" style="font-size: 2.5rem; color: var(--danger);"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Work & School</h4>
+                    <p class="text-muted">Deadlines, heavy workload, exams, job insecurity, 
+                    difficult coworkers or classmates.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-lift text-center">
+                    <div class="rounded-circle d-inline-flex p-4 mb-3 mx-auto" style="background: rgba(37, 99, 235, 0.1);">
+                        <i class="bi bi-people" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Relationships</h4>
+                    <p class="text-muted">Family conflicts, relationship problems, social pressure, 
+                    loneliness, communication issues.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-lift text-center">
+                    <div class="rounded-circle d-inline-flex p-4 mb-3 mx-auto" style="background: rgba(245, 158, 11, 0.1);">
+                        <i class="bi bi-cash-coin" style="font-size: 2.5rem; color: var(--warning);"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Financial & Life</h4>
+                    <p class="text-muted">Money problems, health issues, major life changes, 
+                    uncertainty about the future.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ STRESS MANAGEMENT TECHNIQUES ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Solutions</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Proven Stress Management Techniques</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card p-4 border-start border-5 h-100" style="border-color: var(--accent) !important;">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-activity" style="color: var(--accent);"></i> Physical Activity</h4>
+                    <p class="text-muted mb-3">Exercise is one of the most effective stress relievers. Even 20 minutes 
+                    of walking, yoga, or dancing releases endorphins that improve mood and reduce tension.</p>
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=300&fit=crop&q=80" 
+                         alt="Exercise for stress relief" 
+                         class="img-fluid rounded-3">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 border-start border-5 h-100" style="border-color: var(--primary) !important;">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-mind" style="color: var(--primary);"></i> Mindfulness & Meditation</h4>
+                    <p class="text-muted mb-3">Spend 5-10 minutes focusing on your breath or the present moment. 
+                    This helps break the cycle of anxious thoughts and brings you back to center.</p>
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&h=300&fit=crop&q=80" 
+                         alt="Meditation and mindfulness" 
+                         class="img-fluid rounded-3">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 border-start border-5 h-100" style="border-color: var(--secondary) !important;">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-clock-history" style="color: var(--secondary);"></i> Time Management</h4>
+                    <p class="text-muted mb-3">Break large tasks into smaller steps. Use the 2-minute rule: if it takes 
+                    less than 2 minutes, do it now. Prioritize what matters most.</p>
+                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&h=300&fit=crop&q=80" 
+                         alt="Time management and planning" 
+                         class="img-fluid rounded-3">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 border-start border-5 h-100" style="border-color: var(--success) !important;">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-people-fill" style="color: var(--success);"></i> Social Support</h4>
+                    <p class="text-muted mb-3">Talking to friends, family, or our AI chatbot about what's bothering you 
+                    can immediately reduce stress. You don't have to handle it alone.</p>
+                    <img src="https://media.istockphoto.com/id/1005124904/photo/casual-multiethnic-women-meeting-for-social-project.jpg?s=612x612&w=0&k=20&c=u7UgUI3g62Ooyda_-bWYeg6Tn6x7JXmzrj7w38z6Rz4=" 
+                         alt="Social support and connection" 
+                         class="img-fluid rounded-3">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ QUICK RELIEF TECHNIQUES ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Quick Relief</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">5-Minute Stress Busters</h2>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-lungs-fill fs-1 mb-3" style="color: var(--primary);"></i>
+                    <h6 class="fw-bold">Deep Breathing</h6>
+                    <p class="small text-muted mb-0">4-7-8 breathing technique to calm your nervous system instantly.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-water fs-1 mb-3" style="color: var(--secondary);"></i>
+                    <h6 class="fw-bold">Cold Water</h6>
+                    <p class="small text-muted mb-0">Splash cold water on your face to reset your stress response.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-music-note-beamed fs-1 mb-3" style="color: var(--accent);"></i>
+                    <h6 class="fw-bold">Listen to Music</h6>
+                    <p class="small text-muted mb-0">Calm music can lower cortisol levels within minutes.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-tree-fill fs-1 mb-3" style="color: var(--success);"></i>
+                    <h6 class="fw-bold">Step Outside</h6>
+                    <p class="small text-muted mb-0">5 minutes of fresh air and sunlight reduces stress hormones.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ WHEN TO SEEK HELP ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="badge bg-warning mb-3 px-4 py-2 text-dark">Warning Signs</span>
+                <h2 class="display-5 fw-bold mb-4">When Stress Becomes a Problem</h2>
+                <p class="lead text-muted mb-4">
+                    If stress is affecting your sleep, health, relationships, or ability to function, 
+                    it's time to get help.
+                </p>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><i class="bi bi-arrow-right-circle-fill text-warning me-2"></i> Constant headaches or stomach issues</li>
+                    <li class="mb-3"><i class="bi bi-arrow-right-circle-fill text-warning me-2"></i> Trouble sleeping for weeks</li>
+                    <li class="mb-3"><i class="bi bi-arrow-right-circle-fill text-warning me-2"></i> Feeling overwhelmed daily</li>
+                    <li class="mb-3"><i class="bi bi-arrow-right-circle-fill text-warning me-2"></i> Using substances to cope</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <img src="https://media.istockphoto.com/id/1454026661/photo/mature-man-consoles-his-peer.jpg?s=612x612&w=0&k=20&c=Oyi7K2VCyb6IGZXJfct6DqUu2ttpxZLddJoBeuiUjlo="
+                     alt="Professional support for stress" 
+                     class="img-fluid rounded-4 shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CTA SECTION ============ -->
+<section class="text-white text-center" style="background: var(--gradient);">
+    <div class="container">
+        <h2 class="display-4 fw-bold mb-4">Feeling Overwhelmed Right Now?</h2>
+        <p class="lead mb-5 opacity-90">
+            Our AI chatbot can help you break down what's stressing you out and create a plan to handle it. 
+            Available 24/7, free and confidential.
+        </p>
+        <a href="/chat" class="btn btn-light btn-lg px-5 py-3 shadow-lg">
+            <i class="bi bi-chat-dots-fill"></i> Talk to AI Now
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Self-Care Toolkit - Mental Health Chatbot{% endblock %}
+
+{% block content %}
+<!-- ============ HERO SECTION ============ -->
+<section class="text-white text-center" style="background: var(--gradient); padding: 5rem 0;">
+    <div class="container">
+        <i class="bi bi-heart-pulse-fill" style="font-size: 4rem;"></i>
+        <h1 class="display-3 fw-bold mt-4 mb-3">Self-Care Toolkit</h1>
+        <p class="lead mb-0 mx-auto opacity-90" style="max-width: 700px;">
+            Simple, practical tools to help you feel better right now. Use these anytime you feel overwhelmed.
+        </p>
+    </div>
+</section>
+
+<!-- ============ BREATHING EXERCISES ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Quick Relief</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Breathing Exercises</h2>
+            <p class="text-muted lead">2 minutes can calm your nervous system</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card p-4 h-100 hover-lift">
+                    <div class="d-flex align-items-start">
+                        <div class="rounded-circle p-3 me-3" style="background: rgba(37, 99, 235, 0.1);">
+                            <i class="bi bi-lungs fs-2" style="color: var(--primary);"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-2">4-7-8 Breathing</h4>
+                            <p class="text-muted mb-3">Best for anxiety and panic attacks</p>
+                            <ol class="text-muted">
+                                <li>Inhale quietly through nose for <strong>4 seconds</strong></li>
+                                <li>Hold breath for <strong>7 seconds</strong></li>
+                                <li>Exhale completely through mouth for <strong>8 seconds</strong></li>
+                                <li>Repeat 4 times</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card p-4 h-100 hover-lift">
+                    <div class="d-flex align-items-start">
+                        <div class="rounded-circle p-3 me-3" style="background: rgba(14, 165, 233, 0.1);">
+                            <i class="bi bi-box-arrow-in-down fs-2" style="color: var(--secondary);"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-2">Box Breathing</h4>
+                            <p class="text-muted mb-3">Used by Navy SEALs for focus</p>
+                            <ol class="text-muted">
+                                <li>Inhale for <strong>4 seconds</strong></li>
+                                <li>Hold for <strong>4 seconds</strong></li>
+                                <li>Exhale for <strong>4 seconds</strong></li>
+                                <li>Hold empty for <strong>4 seconds</strong></li>
+                                <li>Repeat for 2 minutes</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ GROUNDING TECHNIQUES ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Stay Present</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Grounding Techniques</h2>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 text-center h-100 hover-lift">
+                    <i class="bi bi-eye fs-1 mb-3" style="color: var(--primary);"></i>
+                    <h4 class="fw-bold mb-3">5-4-3-2-1 Method</h4>
+                    <p class="text-muted small mb-2">Name 5 things you can see</p>
+                    <p class="text-muted small mb-2">4 things you can touch</p>
+                    <p class="text-muted small mb-2">3 things you can hear</p>
+                    <p class="text-muted small mb-2">2 things you can smell</p>
+                    <p class="text-muted small mb-0">1 thing you can taste</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card p-4 text-center h-100 hover-lift">
+                    <i class="bi bi-water fs-1 mb-3" style="color: var(--secondary);"></i>
+                    <h4 class="fw-bold mb-3">Cold Water Reset</h4>
+                    <p class="text-muted">
+                        Splash cold water on your face or hold an ice cube. 
+                        The temperature shock interrupts anxiety and brings you to the present moment.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card p-4 text-center h-100 hover-lift">
+                    <i class="bi bi-person-walking fs-1 mb-3" style="color: var(--accent);"></i>
+                    <h4 class="fw-bold mb-3">Ground Your Feet</h4>
+                    <p class="text-muted">
+                        Press your feet firmly into the floor. Notice the sensation. 
+                        Feel the ground supporting you. Say: "I am safe right now."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ JOURNALING PROMPTS ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Journaling</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Writing Prompts</h2>
+            <p class="text-muted lead">Writing helps process emotions and reduce mental clutter</p>
+        </div>
+        
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card p-4" style="border-left: 4px solid var(--primary);">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-pencil-square"></i> When Feeling Anxious:</h6>
+                    <p class="text-muted mb-0">"What's the worst that could happen? What's most likely to happen? What can I control right now?"</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card p-4" style="border-left: 4px solid var(--secondary);">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-pencil-square"></i> When Feeling Sad:</h6>
+                    <p class="text-muted mb-0">"What am I feeling right now? Where do I feel it in my body? What do I need in this moment?"</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card p-4" style="border-left: 4px solid var(--accent);">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-pencil-square"></i> Gratitude Practice:</h6>
+                    <p class="text-muted mb-0">"List 3 things you're grateful for today, no matter how small."</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card p-4" style="border-left: 4px solid var(--success);">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-pencil-square"></i> Self-Compassion:</h6>
+                    <p class="text-muted mb-0">"What would I say to a friend going through this? Can I say the same to myself?"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ DAILY HABITS ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Daily Habits</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Build Your Mental Health</h2>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-moon-stars fs-1 mb-2" style="color: var(--primary);"></i>
+                    <h6 class="fw-bold">Sleep</h6>
+                    <p class="small text-muted mb-0">7-9 hours nightly</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-activity fs-1 mb-2" style="color: var(--secondary);"></i>
+                    <h6 class="fw-bold">Move</h6>
+                    <p class="small text-muted mb-0">30 min daily</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-apple fs-1 mb-2" style="color: var(--success);"></i>
+                    <h6 class="fw-bold">Eat Well</h6>
+                    <p class="small text-muted mb-0">Balanced meals</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-people fs-1 mb-2" style="color: var(--accent);"></i>
+                    <h6 class="fw-bold">Connect</h6>
+                    <p class="small text-muted mb-0">Talk to someone</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CTA SECTION ============ -->
+<section class="text-white text-center" style="background: var(--gradient);">
+    <div class="container">
+        <h2 class="display-4 fw-bold mb-4">Need Personalized Help?</h2>
+        <p class="lead mb-5 opacity-90">
+            Talk to our AI chatbot for support tailored to what you're going through right now.
+        </p>
+        <a href="/chat" class="btn btn-light btn-lg px-5 py-3 shadow-lg">
+            <i class="bi bi-chat-dots-fill"></i> Start Free Chat
+        </a>
+    </div>
+</section>
+{% endblock %}

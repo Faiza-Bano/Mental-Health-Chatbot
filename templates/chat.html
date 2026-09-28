@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- FIXED: Sidebar overlap + Dark mode CSS added -->
+    <style>
+        /* Sidebar Fix - QUICK START upar neeche nahi hoga */
+        .sidebar {
+            overflow-y: auto !important;
+            height: 100vh !important;
+        }
+        .history-section {
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        .sidebar-section {
+            margin-bottom: 20px;
+        }
+        
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: #1a1a1a !important;
+            color: #e0e0e0 !important;
+        }
+        body.dark-mode .sidebar {
+            background: #2d2d2d !important;
+            border-color: #404040 !important;
+        }
+        body.dark-mode .main-wrapper {
+            background: #1e1e1e !important;
+        }
+        body.dark-mode .chat-container {
+            background: #1e1e1e !important;
+        }
+        body.dark-mode .chat-header {
+            background: #2d2d2d !important;
+            border-color: #404040 !important;
+        }
+        body.dark-mode .bot-message {
+            background: #2d2d2d !important;
+            color: #e0e0e0 !important;
+            border-color: #404040 !important;
+        }
+        body.dark-mode .input-area {
+            background: #2d2d2d !important;
+            border-color: #404040 !important;
+        }
+        body.dark-mode #userInput {
+            background: #1a1a1a !important;
+            color: #e0e0e0 !important;
+            border-color: #404040 !important;
+        }
+        body.dark-mode .sidebar-btn {
+            background: #1a1a1a !important;
+            border-color: #404040 !important;
+            color: #e0e0e0 !important;
+        }
+        body.dark-mode .welcome-screen h1,
+        body.dark-mode .welcome-screen p {
+            color: #e0e0e0 !important;
+        }
+        body.dark-mode .welcome-card {
+            background: #2d2d2d !important;
+            border-color: #404040 !important;
+            color: #e0e0e0 !important;
+        }
+        body.dark-mode .icon-btn:hover {
+            background: #404040 !important;
+        }
+    </style>
+</head>
+<body class="chat-page">
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-heart-pulse"></i></div>
+            <span>Mental Health Chatbot</span>
+        </div>
+        <button class="new-chat-btn" id="newChatBtn" onclick="startNewChat()">
+            <i class="fas fa-plus"></i>
+            New Chat
+        </button>
+    </div>
+
+    <!-- Chat History -->
+    <div class="history-section">
+        <p class="history-label">Recent Chats</p>
+        <div class="chat-history-list" id="chatHistoryList"></div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="sidebar-section">
+        <p class="history-label">Quick Start</p>
+        <button class="sidebar-btn" onclick="sendQuickMessage('I am feeling anxious')">
+            <i class="fas fa-wind"></i> I feel anxious
+        </button>
+        <button class="sidebar-btn" onclick="sendQuickMessage('I am feeling sad and low')">
+            <i class="fas fa-cloud-rain"></i> I feel sad
+        </button>
+        <button class="sidebar-btn" onclick="sendQuickMessage('I need some stress relief tips')">
+            <i class="fas fa-spa"></i> Stress relief tips
+        </button>
+        <button class="sidebar-btn" onclick="sendQuickMessage('Help me with breathing exercises')">
+            <i class="fas fa-lungs"></i> Breathing exercises
+        </button>
+        <button class="sidebar-btn" onclick="sendQuickMessage('I cannot sleep well')">
+            <i class="fas fa-moon"></i> Sleep problems
+        </button>
+        <button class="sidebar-btn" onclick="sendQuickMessage('I feel lonely and isolated')">
+            <i class="fas fa-user-group"></i> Feeling lonely
+        </button>
+    </div>
+
+    <!-- Crisis Helplines -->
+    <div class="sidebar-section emergency-section">
+        <p class="history-label emergency-label"><i class="fas fa-phone-emergency"></i> Crisis Helplines</p>
+        <div class="helpline-item">
+            <strong>Umang (Pakistan)</strong>
+            <span>0317-4288665</span>
+        </div>
+        <div class="helpline-item">
+            <strong>Rozan Counseling</strong>
+            <span>051-2890505</span>
+        </div>
+        <div class="helpline-item">
+            <strong>Emergency Services</strong>
+            <span>115</span>
+        </div>
+    </div>
+
+    <button class="close-sidebar" id="closeSidebar" onclick="closeSidebarMobile()">
+        <i class="fas fa-times"></i>
+    </button>
+</div>
+
+<!-- Overlay (mobile) -->
+<div class="overlay" id="overlay" onclick="closeSidebarMobile()"></div>
+
+<!-- Main Chat Area -->
+<div class="main-wrapper">
+
+    <header class="chat-header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="bot-info">
+                <div class="bot-avatar-small">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+                <div>
+                    <h2>Mental Health Chatbot</h2>
+                    <span class="status"><span class="status-dot"></span> Here for you 24/7</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn" id="theme-toggle" title="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-btn danger-btn" onclick="clearCurrentChat()" title="Clear Chat">
+                <i class="fas fa-trash-alt"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Chat Messages -->
+    <div class="chat-container" id="chatContainer">
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-icon"><i class="fas fa-heart-pulse"></i></div>
+            <h1>Mental Health Chatbot</h1>
+            <p>Your personal mental wellness companion — here to listen, support, and guide you.</p>
+            <div class="welcome-cards">
+                <div class="welcome-card" onclick="sendQuickMessage('I am feeling anxious today')">
+                    <i class="fas fa-wind"></i>
+                    <span>I'm feeling anxious</span>
+                </div>
+                <div class="welcome-card" onclick="sendQuickMessage('I need stress relief tips')">
+                    <i class="fas fa-spa"></i>
+                    <span>Stress relief tips</span>
+                </div>
+                <div class="welcome-card" onclick="sendQuickMessage('Help me with breathing exercises')">
+                    <i class="fas fa-lungs"></i>
+                    <span>Breathing exercises</span>
+                </div>
+                <div class="welcome-card" onclick="sendQuickMessage('I cannot sleep well lately')">
+                    <i class="fas fa-moon"></i>
+                    <span>Sleep problems</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emotion Bar -->
+    <div class="emotion-bar" id="emotionBar" style="display:none;">
+        <div class="emotion-detected">
+            <i class="fas fa-heart" id="emotionIcon"></i>
+            <span id="emotionText">Emotion detected</span>
+        </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+        <div class="input-wrapper">
+            <textarea 
+                id="userInput" 
+                placeholder="Share how you're feeling... I'm here to listen 💙"
+                rows="1"
+                maxlength="1000"
+            ></textarea>
+            <div class="input-actions">
+                <span class="char-count" id="charCount">0/1000</span>
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+        <p class="disclaimer">Mental Health Chatbot provides emotional support, not medical advice. In emergencies, please contact a professional.</p>
+    </div>
+
+</div>
+
+<template id="typingTemplate">
+    <div class="message-wrapper bot-wrapper" id="typingIndicator">
+        <div class="avatar bot-avatar">
+            <i class="fas fa-heart-pulse"></i>
+        </div>
+        <div class="message bot-message typing-message">
+            <div class="typing-dots">
+                <span></span><span></span>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+<!-- FIXED: Dark mode toggle script -->
+<script>
+    // Dark/Light Mode Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+        
+        // Check saved theme
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

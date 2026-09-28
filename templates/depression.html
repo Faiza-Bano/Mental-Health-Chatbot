@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Depression Support - Mental Health Chatbot{% endblock %}
+
+{% block content %}
+<!-- ============ HERO SECTION ============ -->
+<section class="text-white position-relative" style="background: var(--gradient); padding: 6rem 0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="badge bg-white mb-4 px-4 py-2" style="color: var(--primary);">
+                    <i class="bi bi-heart-fill"></i> Depression Support
+                </span>
+                <h1 class="display-3 fw-bold mb-4">There is Hope</h1>
+                <p class="lead mb-4 opacity-90" style="font-size: 1.25rem;">
+                    Depression is not a weakness. It's a medical condition that can be treated. 
+                    You're not alone, and help is available right now.
+                </p>
+                <a href="/chat" class="btn btn-light btn-lg px-5 py-3 shadow-lg">
+                    <i class="bi bi-chat-dots-fill"></i> Talk to Someone Now
+                </a>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <img src="https://media.istockphoto.com/id/1257507349/photo/psychologist-consulting-and-psychological-therapy-session-man-in-stress-emotionally-telling.jpg?s=612x612&w=0&k=20&c=6O7HaTIHwpewpIRMG41vU8FdnL3ZTi5_Q60JkpauFpQ="
+            
+                     alt="Hope and support for depression" 
+                     class="img-fluid rounded-4 shadow-lg"
+                     style="border: 6px solid rgba(255,255,255,0.2);">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ WHAT IS DEPRESSION ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <img src="https://media.istockphoto.com/id/535274271/photo/depressed-man-puts-his-hands-in-her-hair-2.jpg?s=612x612&w=0&k=20&c=Iw_PVvYS1vwY1ZNuM8_sXg32oOM6ZtbTN-1bzjw8e0o=" 
+                     alt="Understanding depression" 
+                     class="img-fluid rounded-4 shadow">
+            </div>
+            <div class="col-lg-6">
+                <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Understanding</span>
+                <h2 class="display-5 fw-bold mb-4 text-gradient">What is Depression?</h2>
+                <p class="lead text-muted mb-4">
+                    Depression is more than just feeling sad. It's a persistent feeling of emptiness, 
+                    hopelessness, and loss of interest that affects how you think, feel, and act.
+                </p>
+                <div class="d-flex align-items-start mb-3">
+                    <div class="rounded-circle p-2 me-3" style="background: rgba(14, 165, 233, 0.1);">
+                        <i class="bi bi-check-circle-fill" style="color: var(--secondary);"></i>
+                    </div>
+                    <p class="mb-0">Affects over 280 million people worldwide</p>
+                </div>
+                <div class="d-flex align-items-start mb-3">
+                    <div class="rounded-circle p-2 me-3" style="background: rgba(14, 165, 233, 0.1);">
+                        <i class="bi bi-check-circle-fill" style="color: var(--secondary);"></i>
+                    </div>
+                    <p class="mb-0">Treatable with therapy, medication, and support</p>
+                </div>
+                <div class="d-flex align-items-start">
+                    <div class="rounded-circle p-2 me-3" style="background: rgba(14, 165, 233, 0.1);">
+                        <i class="bi bi-check-circle-fill" style="color: var(--secondary);"></i>
+                    </div>
+                    <p class="mb-0">Recovery is possible with the right help</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SYMPTOMS SECTION ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Signs & Symptoms</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Recognizing Depression</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-lift">
+                    <div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(14, 165, 233, 0.1);">
+                        <i class="bi bi-emoji-frown" style="font-size: 2rem; color: var(--secondary);"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Emotional Symptoms</h4>
+                    <ul class="text-muted">
+                        <li>Persistent sadness</li>
+                        <li>Loss of interest in activities</li>
+                        <li>Feelings of worthlessness</li>
+                        <li>Hopelessness</li>
+                        <li>Irritability</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-lift">
+                    <div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(99, 102, 241, 0.1);">
+                        <i class="bi bi-moon" style="font-size: 2rem; color: var(--accent);"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Physical Symptoms</h4>
+                    <ul class="text-muted">
+                        <li>Fatigue and low energy</li>
+                        <li>Changes in sleep patterns</li>
+                        <li>Changes in appetite</li>
+                        <li>Body aches and pains</li>
+                        <li>Slowed movement or speech</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-lift">
+                    <div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(239, 68, 68, 0.1);">
+                        <i class="bi bi-exclamation-triangle" style="font-size: 2rem; color: var(--danger);"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Behavioral Symptoms</h4>
+                    <ul class="text-muted">
+                        <li>Withdrawal from others</li>
+                        <li>Poor concentration</li>
+                        <li>Neglecting responsibilities</li>
+                        <li>Substance use</li>
+                        <li>Thoughts of self-harm</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ COPING STRATEGIES ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Coping & Recovery</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Steps Toward Healing</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card p-4 border-start border-5" style="border-color: var(--secondary) !important;">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-people" style="color: var(--secondary);"></i> Connect with Others</h4>
+                    <p class="text-muted">Isolation makes depression worse. Reach out to friends, family, or support groups. 
+                    Even a 5-minute conversation can help.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 border-start border-5" style="border-color: var(--primary) !important;">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-sun" style="color: var(--primary);"></i> Get Sunlight & Exercise</h4>
+                    <p class="text-muted">Light exercise and 15 minutes of sunlight daily can boost serotonin and 
+                    improve mood naturally.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 border-start border-5" style="border-color: var(--accent) !important;">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-list-check" style="color: var(--accent);"></i> Small Daily Goals</h4>
+                    <p class="text-muted">Break tasks into tiny steps. Showering, making your bed, or sending one message 
+                    counts as progress.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 border-start border-5" style="border-color: var(--success) !important;">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-chat-heart" style="color: var(--success);"></i> Talk to Someone</h4>
+                    <p class="text-muted">You don't have to carry this alone. Our AI chatbot is here 24/7 to listen 
+                    without judgment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ HOPE SECTION ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Remember</span>
+                <h2 class="display-5 fw-bold mb-4 text-gradient">This Will Pass</h2>
+                <p class="lead text-muted mb-4">
+                    Depression lies to you. It tells you that things will never get better. 
+                    That's not true. With help and time, you can and will feel better.
+                </p>
+                <div class="p-4 rounded-3" style="background: white; border-left: 5px solid var(--primary);">
+                    <p class="mb-0 fst-italic text-muted">
+                        "You don't have to see the whole staircase, just take the first step." 
+                        <br><strong>- Martin Luther King Jr.</strong>
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0">
+                <img src="https://media.istockphoto.com/id/512537280/photo/impossible-concept.jpg?s=612x612&w=0&k=20&c=D65G8I6NNUaIVRFvEMp_A0MEc9c0FV_QzG4apXLo2TE=" 
+                     alt="Hope and new beginnings" 
+                     class="img-fluid rounded-4 shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CRISIS WARNING ============ -->
+<section class="py-4 text-white" style="background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h4 class="mb-2 fw-bold">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Having Thoughts of Self-Harm?
+                </h4>
+                <p class="mb-0 opacity-90">You deserve immediate help. Please reach out right now. You are not alone.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a href="tel:1166" class="btn btn-light btn-lg px-4">
+                    <i class="bi bi-telephone-fill"></i> Call 1166 Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CTA SECTION ============ -->
+<section class="text-white text-center" style="background: var(--gradient);">
+    <div class="container">
+        <h2 class="display-4 fw-bold mb-4">You Don't Have to Face This Alone</h2>
+        <p class="lead mb-5 opacity-90">
+            Talk to our compassionate AI chatbot. No judgment, no waiting, completely free.
+        </p>
+        <a href="/chat" class="btn btn-light btn-lg px-5 py-3 shadow-lg">
+            <i class="bi bi-chat-dots-fill"></i> Start Talking Now
+        </a>
+    </div>
+</section>
+{% endblock %}

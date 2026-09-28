@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mental Health Chatbot - 24/7 AI Support{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* ROYAL BLUE PREMIUM THEME */
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #0ea5e9;
+            --accent: #6366f1;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+            --gradient-dark: linear-gradient(135deg, #1e40af 0%, #0284c7 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body { 
+            background-color: #ffffff;
+            color: var(--dark);
+            font-weight: 400;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark) !important;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 1rem !important;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            background: var(--gradient);
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+        
+        /* BUTTONS */
+        .btn {
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: var(--gradient-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px 0 rgba(37, 99, 235, 0.4);
+        }
+        
+        /* CARDS */
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg) !important;
+        }
+        
+        .text-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            padding: 0.5rem;
+        }
+        
+        .dropdown-item {
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(4px);
+        }
+        
+        footer {
+            background: var(--dark) !important;
+        }
+        /* Active page underline */
+.nav-link.active {
+    color: var(--primary) !important;
+    position: relative;
+}
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    width: 80%;
+    height: 2px;
+    bottom: 0;
+    left: 10%;
+    background: var(--gradient);
+    border-radius: 2px;
+}
+    </style>
+</head>
+<body>
+    <!-- ============ NAVBAR ============ -->
+    <!-- ============ NAVBAR ============ -->
+<nav  class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4 px-lg-5">
+    <div class="container-fluid px-5 d-flex justify-content-between align-items-center">
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold fs-5 me-3 ps-0" href="/">
+            <i class="bi bi-heart-pulse-fill" style="color: var(--primary);"></i> 
+            Mental Health Chatbot
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu Items -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link px-2 fw-medium {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2 fw-medium {% if request.path == '/about' %}active{% endif %}" href="/about">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2 fw-medium {% if request.path == '/anxiety' %}active{% endif %}" href="/anxiety">Anxiety</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2 fw-medium {% if request.path == '/depression' %}active{% endif %}" href="/depression">Depression</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2 fw-medium {% if request.path == '/stress' %}active{% endif %}" href="/stress">Stress</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2 fw-medium {% if request.path == '/selfcare' %}active{% endif %}" href="/selfcare">Self-Care</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2 fw-medium {% if request.path == '/how-it-works' %}active{% endif %}" href="/how-it-works">How It Works</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-2 py-1 ms-2 text-white fw-semibold rounded-pill" 
+                       href="/emergency" 
+                       style="background: #dc2626; font-size: 0.85rem; white-space: nowrap;">
+                        <i class="bi bi-telephone-fill"></i> Emergency
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- Chat Button -->
+            <a href="/chat" class="btn btn-primary ms-3 px-3 py-1 fw-semibold" style="white-space: nowrap;">
+                <i class="bi bi-chat-dots-fill"></i> Chat Now
+            </a>
+        </div>
+    </div>
+</nav>
+<style>
+.navbar-nav .nav-link {
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+@media (max-width: 1199px) {
+    .navbar-brand {
+        font-size: 1rem !important;
+    }
+}
+</style>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-gradient mb-3"><i class="bi bi-heart-pulse-fill"></i> Mental Health Chatbot</h5>
+                    <p class="small text-white-50 mb-2">Professional AI-powered mental health support available 24/7.</p>
+                    <p class="small text-white-50 mb-0">
+                        FYP Project by <strong>Saba Akhtar, Iqra Mureed, Faiza Bano</strong> | 2026
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                    <div class="mb-3">
+                        <a href="/privacy" class="text-white-50 text-decoration-none me-3 small">Privacy</a>
+                        <a href="/terms" class="text-white-50 text-decoration-none me-3 small">Terms</a>
+                        <a href="/contact" class="text-white-50 text-decoration-none small">Contact</a>
+                    </div>
+                    <a href="tel:1166" class="btn btn-danger btn-sm">
+                        <i class="bi bi-telephone-fill"></i> Crisis Helpline: 1166
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

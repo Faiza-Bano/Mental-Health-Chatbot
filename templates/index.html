@@ -1,0 +1,130 @@
+      {% extends "base.html" %}
+
+{% block title %}Mental Health Chatbot - 24/7 AI Support{% endblock %}
+
+{% block content %}
+<!-- ============ HERO - NEW PREMIUM IMAGE ============ -->
+<section class="text-white" style="background: var(--gradient); min-height: 95vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <span class="badge bg-white mb-4 px-4 py-2" style="color: var(--primary); font-size: 0.9rem;">
+                    <i class="bi bi-patch-check-fill"></i> Trusted by 10,000+ Users
+                </span>
+                
+               <!-- UPDATED: Heart icon now after "Alone" -->
+                <h1 class="display-2 fw-bold mb-4" style="line-height: 1.1;">
+                    You Are Not<br>
+                    <span style="color: #fbbf24;">Alone</span>
+                    <span class="bg-white rounded-circle d-inline-flex align-items-center justify-content-center ms-3" 
+                          style="width: 60px; height: 60px; vertical-align: middle;">
+                        <i class="bi bi-heart-pulse-fill" style="font-size: 1.8rem; color: var(--primary);"></i>
+                    </span>
+                </h1>
+                
+                <p class="lead mb-5 opacity-90" style="font-size: 1.3rem; line-height: 1.7;">
+                    Talk to our compassionate AI chatbot anytime, anywhere. Get instant support for anxiety, 
+                    stress, and depression in a safe, confidential space. No judgment, just help.
+                </p>
+                <div class="mb-5">
+                    <a href="/chat" class="btn btn-light btn-lg px-5 py-3 me-3 shadow-lg">
+                        <i class="bi bi-chat-dots-fill"></i> Start Free Chat
+                    </a>
+                    <a href="/about" class="btn btn-outline-light btn-lg px-5 py-3">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="row g-4">
+                    <div class="col-4">
+                        <h3 class="fw-bold mb-1">24/7</h3>
+                        <small class="opacity-75">Available</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="fw-bold mb-1">100%</h3>
+                        <small class="opacity-75">Confidential</small>
+                    </div>
+                    <div class="col-4">
+                        <h3 class="fw-bold mb-1">Free</h3>
+                        <small class="opacity-75">Forever</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="position-relative">
+                    <!-- UPDATED: Removed floating icon from here -->
+                    <img src="https://i.pinimg.com/1200x/77/2f/bd/772fbdf50673e3dbe6407a86c1a2476b.jpg" 
+                         alt="Peaceful mental wellness" 
+                         class="img-fluid rounded-4 shadow-lg"
+                         style="border: 8px solid rgba(255,255,255,0.15); max-height: 600px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ... How It Works section same rahega ... -->
+
+<!-- ============ SUPPORT TOPICS - NEW PREMIUM IMAGES ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Support Areas</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">We're Here to Help You With</h2>
+        </div>
+        <div class="row g-4">
+            <!-- ANXIETY - NEW IMAGE -->
+            <div class="col-md-4">
+                <a href="/anxiety" class="text-decoration-none">
+                    <div class="card h-100 hover-lift overflow-hidden">
+                        <img src="https://media.istockphoto.com/id/1281250362/photo/asian-woman-got-crazy-having-problem-with-debt-overdue-payment.jpg?s=612x612&w=0&k=20&c=jK2cPmliXfgeoH8jboHcV1yv-1i_MGqVcZT8SYzyGQ8=" 
+                             class="card-img-top" alt="Anxiety support" style="height: 240px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h4 class="text-dark mb-3">
+                                <i class="bi bi-cloud-rain-fill" style="color: var(--primary);"></i> Anxiety
+                            </h4>
+                            <p class="text-muted mb-3">Manage worry, panic attacks, and overwhelming thoughts.</p>
+                            <span class="text-primary fw-semibold">Learn More <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- DEPRESSION - NEW IMAGE -->
+            <div class="col-md-4">
+                <a href="/depression" class="text-decoration-none">
+                    <div class="card h-100 hover-lift overflow-hidden">
+                        <img src="https://media.istockphoto.com/id/1409200984/photo/man-sitting-on-couch-at-home-feeling-sad-life-difficulties.jpg?s=612x612&w=0&k=20&c=XuCpkInkiv-9YmF93pT6E6p6_ZkGIKBdAxT3ZmVWeto=" 
+                             class="card-img-top" alt="Depression support" style="height: 240px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h4 class="text-dark mb-3">
+                                <i class="bi bi-cloud-fill" style="color: var(--secondary);"></i> Depression
+                            </h4>
+                            <p class="text-muted mb-3">Find hope and support when feeling sad or hopeless.</p>
+                            <span class="text-primary fw-semibold">Learn More <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- STRESS - NEW IMAGE -->
+            <div class="col-md-4">
+                <a href="/stress" class="text-decoration-none">
+                    <div class="card h-100 hover-lift overflow-hidden">
+                        <img src="https://media.istockphoto.com/id/2237594170/photo/man-sitting-on-floor-feeling-sad-tired-and-worried-suffering-depression-in-mental-health.jpg?s=612x612&w=0&k=20&c=gJJy8_1fRwkIrjzusOwhzoUyzCy-qmzf2WPabQCaLMo="
+                             class="card-img-top" alt="Stress management" style="height: 240px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h4 class="text-dark mb-3">
+                                <i class="bi bi-lightning-fill" style="color: var(--accent);"></i> Stress
+                            </h4>
+                            <p class="text-muted mb-3">Learn techniques to manage daily stress and pressure.</p>
+                            <span class="text-primary fw-semibold">Learn More <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ... Baaki sections same rahenge ... -->
+{% endblock %}

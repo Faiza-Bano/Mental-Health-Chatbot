@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}How It Works - Mental Health Chatbot{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: #f8fafc;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold mb-3">How It Works</h1>
+            <p class="lead text-muted">Get help in 3 simple steps. It's free, private, and available 24/7.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Step 1 -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="mb-3">
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" 
+                             style="width: 70px; height: 70px; font-size: 2rem;">
+                            1
+                        </div>
+                    </div>
+                    <h4 class="fw-bold">Start a Chat</h4>
+                    <p class="text-muted">Click on "Chat Now" button. No signup or login required. Your conversation stays completely private.</p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="mb-3">
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" 
+                             style="width: 70px; height: 70px; font-size: 2rem;">
+                            2
+                        </div>
+                    </div>
+                    <h4 class="fw-bold">Share What's on Your Mind</h4>
+                    <p class="text-muted">Talk to our AI about anxiety, stress, depression, or anything bothering you. No judgment, just support.</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4">
+                    <div class="mb-3">
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" 
+                             style="width: 70px; height: 70px; font-size: 2rem;">
+                            3
+                        </div>
+                    </div>
+                    <h4 class="fw-bold">Get Instant Support</h4>
+                    <p class="text-muted">Receive coping strategies, breathing exercises, and resources tailored to your situation instantly.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="/chat" class="btn btn-primary btn-lg px-5 py-3">
+                <i class="bi bi-chat-dots-fill"></i> Try It Now - It's Free
+            </a>
+        </div>
+
+        <!-- Additional Info -->
+        <div class="row mt-5 pt-5">
+            <div class="col-lg-8 mx-auto">
+                <h3 class="fw-bold mb-3">Is it safe and private?</h3>
+                <p class="text-muted">Yes. We don't store your conversations. Everything is encrypted and anonymous. This is a supportive tool, not a replacement for professional therapy. If you're in crisis, please use the Emergency page.</p>
+                
+                <h3 class="fw-bold mb-3 mt-4">Available 24/7</h3>
+                <p class="text-muted">Unlike human counselors, our AI is available anytime you need support - day or night, weekends and holidays.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

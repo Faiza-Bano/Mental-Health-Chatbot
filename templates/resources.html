@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}Help Resources - Mental Health Chatbot{% endblock %}
+
+{% block content %}
+<!-- ============ HERO SECTION ============ -->
+<section class="text-white text-center" style="background: var(--gradient); padding: 5rem 0;">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">Help Resources</h1>
+        <p class="lead mb-0 mx-auto opacity-90" style="max-width: 700px;">
+            Professional help, support groups, and resources you can trust
+        </p>
+    </div>
+</section>
+
+<!-- ============ CRISIS RESOURCES ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);">
+                Crisis Support
+            </span>
+            <h2 class="display-5 fw-bold mb-3">Need Help Right Now?</h2>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 text-center h-100" style="border-top: 4px solid #dc2626;">
+                    <i class="bi bi-telephone-fill fs-1 mb-3" style="color: #dc2626;"></i>
+                    <h4 class="fw-bold mb-2">Crisis Helpline</h4>
+                    <h3 class="fw-bold mb-3" style="color: #dc2626;">1166</h3>
+                    <p class="text-muted mb-3">24/7 free helpline for suicide prevention and mental health crisis</p>
+                    <a href="tel:1166" class="btn btn-danger w-100">Call Now</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card p-4 text-center h-100" style="border-top: 4px solid #f59e0b;">
+                    <i class="bi bi-hospital-fill fs-1 mb-3" style="color: #f59e0b;"></i>
+                    <h4 class="fw-bold mb-2">Rescue 1122</h4>
+                    <h3 class="fw-bold mb-3" style="color: #f59e0b;">1122</h3>
+                    <p class="text-muted mb-3">Emergency medical services for immediate medical attention</p>
+                    <a href="tel:1122" class="btn btn-warning w-100">Call Now</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card p-4 text-center h-100" style="border-top: 4px solid var(--primary);">
+                    <i class="bi bi-chat-dots-fill fs-1 mb-3" style="color: var(--primary);"></i>
+                    <h4 class="fw-bold mb-2">AI Chat Support</h4>
+                    <h3 class="fw-bold mb-3 text-gradient">24/7</h3>
+                    <p class="text-muted mb-3">Talk to our AI for immediate emotional support and guidance</p>
+                    <a href="/chat" class="btn btn-primary w-100">Start Chat</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PROFESSIONAL HELP ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Professional Help</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Find Professional Support</h2>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card p-4 h-100 hover-lift">
+                    <div class="d-flex align-items-start">
+                        <div class="rounded-circle p-3 me-3" style="background: rgba(37, 99, 235, 0.1);">
+                            <i class="bi bi-person-heart fs-2" style="color: var(--primary);"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-2">Therapists & Counselors</h4>
+                            <p class="text-muted mb-3">
+                                Licensed professionals who can provide therapy for anxiety, depression, trauma, 
+                                and other mental health conditions.
+                            </p>
+                            <ul class="text-muted small">
+                                <li>Pakistan Psychological Association: ppa.org.pk</li>
+                                <li>Therapy sessions available online and in-person</li>
+                                <li>Look for licensed clinical psychologists</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card p-4 h-100 hover-lift">
+                    <div class="d-flex align-items-start">
+                        <div class="rounded-circle p-3 me-3" style="background: rgba(14, 165, 233, 0.1);">
+                            <i class="bi bi-hospital fs-2" style="color: var(--secondary);"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-2">Psychiatric Care</h4>
+                            <p class="text-muted mb-3">
+                                Psychiatrists can diagnose mental health conditions and prescribe medication 
+                                when necessary.
+                            </p>
+                            <ul class="text-muted small">
+                                <li>Major hospitals have psychiatric departments</li>
+                                <li>Private psychiatric clinics available</li>
+                                <li>Consult your GP for referrals</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card p-4 h-100 hover-lift">
+                    <div class="d-flex align-items-start">
+                        <div class="rounded-circle p-3 me-3" style="background: rgba(99, 102, 241, 0.1);">
+                            <i class="bi bi-people-fill fs-2" style="color: var(--accent);"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-2">Support Groups</h4>
+                            <p class="text-muted mb-3">
+                                Connect with others who understand what you're going through. 
+                                Sharing experiences reduces isolation.
+                            </p>
+                            <ul class="text-muted small">
+                                <li>Anxiety and depression support groups</li>
+                                <li>Online communities available 24/7</li>
+                                <li>Peer support programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card p-4 h-100 hover-lift">
+                    <div class="d-flex align-items-start">
+                        <div class="rounded-circle p-3 me-3" style="background: rgba(16, 185, 129, 0.1);">
+                            <i class="bi bi-book-fill fs-2" style="color: var(--success);"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-2">Self-Help Resources</h4>
+                            <p class="text-muted mb-3">
+                                Books, apps, and online courses for managing mental health at home.
+                            </p>
+                            <ul class="text-muted small">
+                                <li>CBT workbooks and guides</li>
+                                <li>Meditation and mindfulness apps</li>
+                                <li>Mental health podcasts and videos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ONLINE RESOURCES ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Online Resources</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Trusted Websites & Apps</h2>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 hover-lift">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-globe" style="color: var(--primary);"></i> WHO Mental Health</h5>
+                    <p class="text-muted small">World Health Organization's mental health resources and guidelines</p>
+                    <a href="https://www.who.int/mental-health" target="_blank" class="btn btn-outline-primary btn-sm">Visit Site</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card p-4 hover-lift">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-heart-pulse" style="color: var(--secondary);"></i> Mind.org.uk</h5>
+                    <p class="text-muted small">UK mental health charity with excellent guides and resources</p>
+                    <a href="https://www.mind.org.uk" target="_blank" class="btn btn-outline-primary btn-sm">Visit Site</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card p-4 hover-lift">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-journal-medical" style="color: var(--accent);"></i> NIMH</h5>
+                    <p class="text-muted small">National Institute of Mental Health - research and information</p>
+                    <a href="https://www.nimh.nih.gov" target="_blank" class="btn btn-outline-primary btn-sm">Visit Site</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SELF-CARE TIPS ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Self-Care</span>
+            <h2 class="display-5 fw-bold mb-3 text-gradient">Daily Mental Health Practices</h2>
+        </div>
+        
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-moon-stars fs-1 mb-3" style="color: var(--primary);"></i>
+                    <h6 class="fw-bold">Sleep Well</h6>
+                    <p class="small text-muted mb-0">7-9 hours of quality sleep improves mood and reduces anxiety</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-activity fs-1 mb-3" style="color: var(--secondary);"></i>
+                    <h6 class="fw-bold">Exercise Daily</h6>
+                    <p class="small text-muted mb-0">30 minutes of movement releases endorphins and reduces stress</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-people fs-1 mb-3" style="color: var(--accent);"></i>
+                    <h6 class="fw-bold">Stay Connected</h6>
+                    <p class="small text-muted mb-0">Regular contact with friends and family combats isolation</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card p-3 text-center h-100 hover-lift">
+                    <i class="bi bi-journal-text fs-1 mb-3" style="color: var(--success);"></i>
+                    <h6 class="fw-bold">Journal Daily</h6>
+                    <p class="small text-muted mb-0">Writing helps process emotions and identify patterns</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CTA SECTION ============ -->
+<section class="text-white text-center" style="background: var(--gradient);">
+    <div class="container">
+        <h2 class="display-4 fw-bold mb-4">Need Someone to Talk To Right Now?</h2>
+        <p class="lead mb-5 opacity-90">
+            Our AI chatbot is available 24/7 for immediate emotional support
+        </p>
+        <a href="/chat" class="btn btn-light btn-lg px-5 py-3 shadow-lg">
+            <i class="bi bi-chat-dots-fill"></i> Start Free Chat
+        </a>
+    </div>
+</section>
+{% endblock %}

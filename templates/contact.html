@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Mental Health Chatbot{% endblock %}
+
+{% block content %}
+<!-- ============ HERO SECTION ============ -->
+<section class="text-white text-center" style="background: var(--gradient); padding: 5rem 0;">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">Contact Us</h1>
+        <p class="lead mb-0 mx-auto opacity-90" style="max-width: 700px;">
+            Have questions, feedback, or need support? We're here to help
+        </p>
+    </div>
+</section>
+
+<!-- ============ CONTACT SECTION ============ -->
+<section class="bg-white">
+    <div class="container">
+        <div class="row g-5">
+            
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <span class="badge mb-3 px-4 py-2" style="background: var(--gradient);">Get in Touch</span>
+                <h2 class="display-5 fw-bold mb-4 text-gradient">Send Us a Message</h2>
+                
+                <form method="POST" action="/contact">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label fw-semibold">Your Name</label>
+                            <input type="text" class="form-control form-control-lg" id="name" name="name" required
+                                   style="border-radius: 12px; border: 2px solid rgba(37, 99, 235, 0.2);">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-semibold">Email Address</label>
+                            <input type="email" class="form-control form-control-lg" id="email" name="email" required
+                                   style="border-radius: 12px; border: 2px solid rgba(37, 99, 235, 0.2);">
+                        </div>
+                        <div class="col-12">
+                            <label for="subject" class="form-label fw-semibold">Subject</label>
+                            <input type="text" class="form-control form-control-lg" id="subject" name="subject" required
+                                   style="border-radius: 12px; border: 2px solid rgba(37, 99, 235, 0.2);">
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label fw-semibold">Message</label>
+                            <textarea class="form-control form-control-lg" id="message" name="message" rows="6" required
+                                      style="border-radius: 12px; border: 2px solid rgba(37, 99, 235, 0.2);"
+                                      placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 py-3">
+                                <i class="bi bi-send-fill"></i> Send Message
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-lg-5">
+                <div class="card p-5 h-100" style="background: var(--light); border: none;">
+                    <h3 class="fw-bold mb-4">Other Ways to Reach Us</h3>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="rounded-circle p-3 me-3" style="background: rgba(37, 99, 235, 0.1);">
+                                <i class="bi bi-envelope-fill" style="color: var(--primary);"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Email</h6>
+                                <p class="text-muted mb-0">support@mentalhealthchatbot.com</p>
+                                <small class="text-muted">We reply within 24 hours</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="rounded-circle p-3 me-3" style="background: rgba(220, 38, 38, 0.1);">
+                                <i class="bi bi-telephone-fill" style="color: #dc2626;"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Crisis Helpline</h6>
+                                <h4 class="fw-bold" style="color: #dc2626;">1166</h4>
+                                <small class="text-muted">24/7 free crisis support</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="rounded-circle p-3 me-3" style="background: rgba(14, 165, 233, 0.1);">
+                                <i class="bi bi-chat-dots-fill" style="color: var(--secondary);"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Live Chat</h6>
+                                <p class="text-muted mb-2">Talk to our AI anytime</p>
+                                <a href="/chat" class="btn btn-sm btn-primary">Start Chat</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-4 rounded-3" style="background: white;">
+                        <h6 class="fw-bold mb-2"><i class="bi bi-info-circle-fill text-warning"></i> Important Note</h6>
+                        <p class="small text-muted mb-0">
+                            This contact form is for general inquiries only. For mental health emergencies or crisis situations, 
+                            please call 1166 immediately. Do not use this form for urgent mental health support.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ OFFICE HOURS ============ -->
+<section style="background: var(--light);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card p-5 text-center">
+                    <h3 class="fw-bold mb-4">Response Times</h3>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(37, 99, 235, 0.1);">
+                                <i class="bi bi-clock fs-2" style="color: var(--primary);"></i>
+                            </div>
+                            <h6 class="fw-bold">Email Response</h6>
+                            <p class="text-muted small mb-0">Within 24 hours</p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(14, 165, 233, 0.1);">
+                                <i class="bi bi-robot fs-2" style="color: var(--secondary);"></i>
+                            </div>
+                            <h6 class="fw-bold">AI Chat</h6>
+                            <p class="text-muted small mb-0">Instant, 24/7</p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="rounded-circle d-inline-flex p-3 mb-3" style="background: rgba(220, 38, 38, 0.1);">
+                                <i class="bi bi-telephone-fill fs-2" style="color: #dc2626;"></i>
+                            </div>
+                            <h6 class="fw-bold">Crisis Helpline</h6>
+                            <p class="text-muted small mb-0">Immediate, 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
