@@ -28,7 +28,7 @@ function saveSessions() {
 // ── Render history list in sidebar ──
 function renderHistory() {
     const list = document.getElementById('chatHistoryList');
-    if (!list) return; // Widget mein history nahi hai
+    if (!list) return; // the history list only exists on the full chat page
     if (chatSessions.length === 0) {
         list.innerHTML = '<div class="history-empty">No chats yet. Start a conversation!</div>';
         return;
@@ -66,12 +66,13 @@ function loadChat(id) {
 }
 
 // ── Start a new chat ──
-function startNewChat() {
+async function startNewChat() {
+    // Reset the server-side conversation memory for the new chat
+    try { await fetch('/clear', { method: 'POST' }); } catch (e) {}
     activeChatId = null;
     if (chatContainer) chatContainer.innerHTML = '';
     if (emotionBar) emotionBar.style.display = 'none';
-
-    // Welcome screen sirf full page pe dikhao
+    // Show the welcome screen only on the full chat page
     if (document.getElementById('chatContainer')) {
         const welcome = document.createElement('div');
         welcome.className = 'welcome-screen';
@@ -136,15 +137,15 @@ function saveMessageToSession(content, isUser, time) {
 function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('overlay');
-    if (sidebar) sidebar.classList.toggle('open');
-    if (overlay) overlay.classList.toggle('show');
+    if (sidebar) sidebar.classList.toggle('active');
+    if (overlay) overlay.classList.toggle('active');
 }
 
 function closeSidebarMobile() {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('overlay');
-    if (sidebar) sidebar.classList.remove('open');
-    if (overlay) overlay.classList.remove('show');
+    if (sidebar) sidebar.classList.remove('active');
+    if (overlay) overlay.classList.remove('active');
 }
 
 // ── Auto-resize textarea ──
@@ -213,7 +214,7 @@ function addMessage(content, isUser = false, time = '', save = true) {
     timeSpan.textContent = msgTime;
     msgDiv.appendChild(timeSpan);
 
-    // Widget mein avatar nahi chahiye, sirf full page pe
+    // Show the avatar only on the full chat page
     if (document.getElementById('chatContainer')) {
         wrapper.appendChild(avatar);
     }
@@ -230,11 +231,25 @@ function addMessage(content, isUser = false, time = '', save = true) {
 
 // ── Typing indicator ──
 function showTyping() {
-    const typingDiv = document.createElement('div');
-    typingDiv.id = 'typingIndicator';
-    typingDiv.className = 'bot-message';
-    typingDiv.innerHTML = '<i>Bot is typing...</i>';
-    chatContainer.appendChild(typingDiv);
+    // Typing indicator: bot avatar + three animated dots
+    const wrapper = document.createElement('div');
+    wrapper.id = 'typingIndicator';
+    wrapper.className = 'message-wrapper bot-wrapper';
+
+    // Avatar only on the full chat page (same rule as addMessage)
+    if (document.getElementById('chatContainer')) {
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar bot-avatar';
+        avatar.innerHTML = '<i class="fas fa-heart-pulse"></i>';
+        wrapper.appendChild(avatar);
+    }
+
+    const bubble = document.createElement('div');
+    bubble.className = 'message bot-message typing-message';
+    bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+    wrapper.appendChild(bubble);
+
+    chatContainer.appendChild(wrapper);
     scrollToBottom();
 }
 
@@ -245,13 +260,10 @@ function hideTyping() {
 
 // ── Emotion bar ──
 const EMOTION_CONFIG = {
-    anxiety: { icon: 'fa-wind', label: "Feeling anxious detected — breathing exercises may help", color: '#f59e0b' },
-    depression: { icon: 'fa-cloud-rain', label: "Low mood detected — you're not alone 💜", color: '#8b5cf6' },
-    anger: { icon: 'fa-fire', label: "Frustration detected — let's work through this together", color: '#ef4444' },
     positive: { icon: 'fa-sun', label: "Positive energy! Keep it up 🌟", color: '#10b981' },
-    crisis: { icon: 'fa-phone-emergency', label: "Please consider reaching out to a crisis helpline", color: '#ef4444' },
-    sleep: { icon: 'fa-moon', label: "Sleep issue detected — rest tips are available", color: '#6366f1' },
-    loneliness: { icon: 'fa-heart', label: "Feeling isolated — you're not alone here 💙", color: '#3b82f6' },
+    negative: { icon: 'fa-cloud-rain', label: "Negative mood detected. I'm here to listen 💙", color: '#8b5cf6' },
+    neutral: { icon: 'fa-comment-dots', label: "Neutral mood. Feel free to share more 💙", color: '#2563eb' },
+    crisis: { icon: 'fa-phone', label: "Please consider reaching out to a helpline", color: '#ef4444' },
     default: { icon: 'fa-comment-dots', label: "I'm here to listen 💙", color: '#2563eb' }
 };
 
@@ -264,7 +276,7 @@ function updateEmotionBar(emotion) {
     emotionBar.style.display = 'block';
 }
 
-// ── Main send function - YAHAN ROUTE CHANGE KIYA HAI ──
+// Main send function 
 async function sendMessage() {
     if (!userInput ||!sendBtn) return;
     const message = userInput.value.trim();
@@ -281,7 +293,7 @@ async function sendMessage() {
     showTyping();
 
     try {
-        const response = await fetch('/api/chat', { // <-- YE LINE CHANGE HAI /chat se /api/chat
+        const response = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ message })
@@ -336,26 +348,8 @@ function escapeHtml(str) {
     return div.innerHTML;
 }
 
-// ── Widget Toggle - Website ke liye naya ──
+// ── Page init ──
 document.addEventListener('DOMContentLoaded', () => {
-    const chatToggle = document.getElementById('chat-toggle');
-    const chatBox = document.getElementById('chat-box');
-    const closeChat = document.getElementById('close-chat');
-
-    if (chatToggle && chatBox) {
-        chatToggle.addEventListener('click', () => {
-            chatBox.classList.toggle('d-none');
-            chatToggle.classList.toggle('d-none');
-        });
-    }
-
-    if (closeChat && chatBox && chatToggle) {
-        closeChat.addEventListener('click', () => {
-            chatBox.classList.add('d-none');
-            chatToggle.classList.remove('d-none');
-        });
-    }
-
     if (sendBtn) {
         sendBtn.addEventListener('click', sendMessage);
     }

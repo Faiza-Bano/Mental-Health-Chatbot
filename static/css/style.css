@@ -33,14 +33,14 @@
     --radius: 12px;
 }
 
-/* ✅ FIX 1: Double body remove kar diya */
+/* Base body styles */
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     background: var(--bg);
     color: var(--text-primary);
 }
 
-/* Chat page ke liye alag body style */
+/* Separate body styles for the chat page */
 body.chat-page {
     height: 100vh;
     display: flex;
@@ -707,125 +707,7 @@ textarea::placeholder { color: var(--text-muted); }
     backdrop-filter: blur(2px);
 }
 
-/* ─────────────────────────────────────────────
-   WEBSITE CHAT WIDGET - Naya Add Kiya
-   ───────────────────────────────────────────── */
-#chat-widget {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 1000;
-}
-
-#chat-toggle {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: var(--user-bubble);
-    border: none;
-    box-shadow: var(--shadow-lg);
-    color: white;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-#chat-toggle:hover {
-    transform: scale(1.1);
-    box-shadow: 0 10px 40px rgba(37,99,235,0.3);
-}
-
-#chat-box {
-    width: 350px;
-    height: 500px;
-    position: absolute;
-    bottom: 70px;
-    right: 0;
-    display: flex;
-    flex-direction: column;
-    background: white;
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-
-#chat-box .card-header {
-    background: var(--user-bubble) !important;
-    padding: 12px 16px;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-
-#chat-messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 15px;
-    background: var(--bg);
-}
-
-#chat-messages .user-message {
-    background: var(--user-bubble);
-    color: white;
-    padding: 8px 12px;
-    border-radius: 18px 18px 4px 18px;
-    margin: 5px 0;
-    margin-left: auto;
-    max-width: 80%;
-    width: fit-content;
-    word-wrap: break-word;
-    font-size: 0.85rem;
-}
-
-#chat-messages .bot-message {
-    background: white;
-    color: var(--text-primary);
-    padding: 8px 12px;
-    border-radius: 18px 18px 18px 4px;
-    margin: 5px 0;
-    margin-right: auto;
-    max-width: 80%;
-    width: fit-content;
-    word-wrap: break-word;
-    font-size: 0.85rem;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-}
-
-#chat-box .card-footer {
-    padding: 10px;
-    background: white;
-    border-top: 1px solid var(--border);
-}
-
-#user-input {
-    border: 1px solid var(--border);
-    font-size: 0.85rem;
-}
-
-#user-input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
-}
-
-#send-btn {
-    background: var(--user-bubble);
-    border: none;
-}
-
-#send-btn:hover {
-    opacity: 0.9;
-}
-
-/* Mobile responsive */
-@media (max-width: 576px) {
-    #chat-box {
-        width: 90vw;
-        right: 5vw;
-        height: 70vh;
-    }
-}
-
-/* ─────────────────────────────────────────────
-   ✅ SIDEBAR OVERLAP FIX - NAYA ADD KIYA
-   ───────────────────────────────────────────── */
+/* Sidebar overlap fix */
 body.chat-page .sidebar {
     position: fixed !important;
     left: 0 !important;
