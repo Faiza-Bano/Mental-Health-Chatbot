@@ -9,9 +9,9 @@
         <i class="bi bi-shield-check" style="font-size: 4rem;"></i>
         <h1 class="display-3 fw-bold mt-4 mb-3">Privacy Policy</h1>
         <p class="lead mb-0 mx-auto opacity-90" style="max-width: 700px;">
-            Your privacy and confidentiality are our top priorities
+            How this chatbot handles your data
         </p>
-        <p class="small mt-3 opacity-75">Last Updated: May 1, 2026</p>
+        <p class="small mt-3 opacity-75">Last Updated: October 6, 2026</p>
     </div>
 </section>
 
@@ -23,65 +23,71 @@
                 <div class="card border-0 shadow-sm">
                     <div class="card-body p-4 p-md-5">
                         
-                        <!-- TL;DR Alert -->
-                        <div class="alert border-0 mb-5" style="background: rgba(16, 185, 129, 0.08); border-left: 5px solid var(--success) !important;">
-                            <i class="bi bi-info-circle-fill" style="color: var(--success);"></i> 
-                            <strong>TL;DR:</strong> We don't store your chats, we don't ask for personal info, and we don't share your data. 
-                            Your privacy is 100% protected.
+                        <!-- Summary -->
+                        <div class="alert border-0 mb-5" style="background: rgba(37, 99, 235, 0.08); border-left: 5px solid var(--primary) !important;">
+                            <i class="bi bi-info-circle-fill" style="color: var(--primary);"></i>
+                            <strong>Summary:</strong> We do not ask for your name or an account to chat. For this academic project, chat messages are stored 
+                            in a database and sent to an AI service to generate replies. Please avoid sharing sensitive personal details.
                         </div>
 
                         <h4 class="mt-4 mb-3 text-gradient">1. Information We Collect</h4>
-                        <p class="text-muted">
-                            <strong>We do NOT collect:</strong> Names, emails, phone numbers, addresses, or any personally 
-                            identifiable information.
-                        </p>
-                        <p class="text-muted">
-                            <strong>We only process:</strong> The messages you type in the chat to generate AI responses. 
-                            These are stored temporarily in your browser session only.
-                        </p>
+                        <ul class="text-muted">
+                            <li><strong>Chat messages:</strong> what you type and the bot's replies.</li>
+                            <li><strong>Mood label:</strong> a basic positive / negative / neutral label, or "Crisis" if crisis keywords are detected.</li>
+                            <li><strong>Technical data:</strong> a timestamp and a random session ID (not linked to your name).</li>
+                            <li><strong>Contact form:</strong> your name, email, subject and message, if you choose to send one.</li>
+                        </ul>
+                        <p class="text-muted">We do not ask for your name, phone number or address to use the chat. If you type personal details into a message, they will be stored with it.</p>
 
                         <h4 class="mt-4 mb-3 text-gradient">2. How We Use Your Information</h4>
                         <ul class="text-muted">
-                            <li>To generate empathetic AI responses using Groq Llama 3.1</li>
-                            <li>To analyze sentiment with TextBlob for better support</li>
-                            <li>To detect crisis keywords and show emergency helplines</li>
+                            <li>To generate replies using an AI language model (via the Groq API)</li>
+                            <li>To label the mood of each message using TextBlob sentiment analysis</li>
+                            <li>To detect crisis keywords and show helpline numbers</li>
+                            <li>To test and improve this academic project</li>
                         </ul>
-                        <p class="text-muted mt-3">
-                            <strong>We do NOT:</strong> Use your data for marketing, sell it to third parties, or train AI models on it.
-                        </p>
+                        <p class="text-muted mt-3">We do not sell your data or use it for advertising.</p>
 
-                        <h4 class="mt-4 mb-3 text-gradient">3. Data Storage & Security</h4>
-                        <p class="text-muted">
-                            All conversations are <strong>session-based</strong> and stored only in your browser's memory. 
-                            When you close the tab or clear your session, all data is permanently deleted. We have no database 
-                            storing your chats.
-                        </p>
+                        <h4 class="mt-4 mb-3 text-gradient">3. Where Your Data Is Stored</h4>
+                        <ul class="text-muted">
+                            <li><strong>Database:</strong> chat logs and contact form entries are stored in a MySQL database run by the project team.</li>
+                            <li><strong>Your browser:</strong> your chat history list is saved in your browser's local storage so you can see past chats. Your theme choice is also saved there. You can clear it from your browser settings.</li>
+                            <li><strong>Session cookie:</strong> a session cookie keeps the last few messages so the bot can follow the conversation.</li>
+                        </ul>
 
                         <h4 class="mt-4 mb-3 text-gradient">4. Third-Party Services</h4>
                         <p class="text-muted">
-                            We use <strong>Groq API</strong> to process your messages. Groq's privacy policy applies to API calls. 
-                            However, we do not send any personal identifiers with your messages.
+                            Each message you send (together with the recent conversation) is sent to the <strong>Groq API</strong> to generate a reply. 
+                            Groq's own privacy terms apply to that processing. We do not control how Groq handles data, so please do not share 
+                            sensitive personal information in the chat.
                         </p>
 
                         <h4 class="mt-4 mb-3 text-gradient">5. Cookies</h4>
                         <p class="text-muted">
-                            We use only essential session cookies to maintain your chat session. No tracking or analytics cookies are used.
+                            We use an essential session cookie to keep your chat session working. We do not use advertising or analytics cookies.
                         </p>
 
-                        <h4 class="mt-4 mb-3 text-gradient">6. Children's Privacy</h4>
+                        <h4 class="mt-4 mb-3 text-gradient">6. Security</h4>
                         <p class="text-muted">
-                            This service is not intended for children under 13. We do not knowingly collect data from children.
+                            API keys and database credentials are kept in environment variables and not exposed to the browser. 
+                            This is an academic project and has not had a formal security audit, so we cannot guarantee that data is fully protected.
                         </p>
 
-                        <h4 class="mt-4 mb-3 text-gradient">7. Your Rights</h4>
+                        <h4 class="mt-4 mb-3 text-gradient">7. Age</h4>
                         <p class="text-muted">
-                            Since we don't store personal data, there's nothing to access, modify, or delete. Simply close 
-                            your browser to erase all session data.
+                            This service is intended for users aged 18 and above. Younger users should use it only with the guidance of a parent or guardian.
                         </p>
 
-                        <h4 class="mt-4 mb-3 text-gradient">8. Contact Us</h4>
+                        <h4 class="mt-4 mb-3 text-gradient">8. Your Choices</h4>
                         <p class="text-muted">
-                            For privacy questions, contact us at: <a href="/contact" class="text-primary fw-semibold">Contact Page</a>
+                            You can clear your chat history list in your browser at any time (the "Clear Chat" button or your browser settings). 
+                            Messages already stored in the project database are not linked to your name, but if you would like related data reviewed 
+                            or removed, please use the <a href="/contact" class="text-primary fw-semibold">Contact page</a>.
+                        </p>
+
+                        <h4 class="mt-4 mb-3 text-gradient">9. Contact</h4>
+                        <p class="text-muted">
+                            For privacy questions, use the <a href="/contact" class="text-primary fw-semibold">Contact page</a>.
                         </p>
 
                         <!-- Disclaimer -->

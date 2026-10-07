@@ -40,7 +40,14 @@
         
         h1, h2, h3, h4, h5, h6 {
             font-weight: 700;
+        }
+        h1:not(.text-white), h2:not(.text-white), h3:not(.text-white),
+        h4:not(.text-white), h5:not(.text-white), h6:not(.text-white) {
             color: var(--dark);
+        }
+        .text-white h1, .text-white h2, .text-white h3,
+        .text-white h4, .text-white h5, .text-white h6 {
+            color: #ffffff;
         }
         
         /* NAVBAR */
@@ -172,7 +179,7 @@
     </style>
 </head>
 <body>
-    <!-- ============ NAVBAR ============ -->
+    
     <!-- ============ NAVBAR ============ -->
 <nav  class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4 px-lg-5">
     <div class="container-fluid px-5 d-flex justify-content-between align-items-center">
@@ -259,19 +266,21 @@
             <div class="row">
                 <div class="col-md-6">
                     <h5 class="text-gradient mb-3"><i class="bi bi-heart-pulse-fill"></i> Mental Health Chatbot</h5>
-                    <p class="small text-white-50 mb-2">Professional AI-powered mental health support available 24/7.</p>
+                    <p class="small text-white-50 mb-2">AI-powered emotional support chatbot. Not a substitute for professional care.</p>
                     <p class="small text-white-50 mb-0">
                         FYP Project by <strong>Saba Akhtar, Iqra Mureed, Faiza Bano</strong> | 2026
                     </p>
                 </div>
                 <div class="col-md-6 text-md-end mt-3 mt-md-0">
                     <div class="mb-3">
+                        <a href="/resources" class="text-white-50 text-decoration-none me-3 small">Resources</a>
+                        <a href="/faq" class="text-white-50 text-decoration-none me-3 small">FAQ</a>
                         <a href="/privacy" class="text-white-50 text-decoration-none me-3 small">Privacy</a>
                         <a href="/terms" class="text-white-50 text-decoration-none me-3 small">Terms</a>
                         <a href="/contact" class="text-white-50 text-decoration-none small">Contact</a>
                     </div>
-                    <a href="tel:1166" class="btn btn-danger btn-sm">
-                        <i class="bi bi-telephone-fill"></i> Crisis Helpline: 1166
+                    <a href="tel:03117786264" class="btn btn-danger btn-sm">
+                        <i class="bi bi-telephone-fill"></i> Umang Helpline: 0311-7786264
                     </a>
                 </div>
             </div>
