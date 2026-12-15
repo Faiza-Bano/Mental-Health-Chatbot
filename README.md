@@ -107,13 +107,26 @@ git clone https://github.com/Faiza-Bano/Mental-Health-Chatbot.git
 cd Mental-Health-Chatbot
 
 python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # macOS / Linux
 
+# Windows PowerShell
+.\venv\Scripts\Activate.ps1
+
+# Windows CMD
+venv\Scripts\activate.bat
+
+# macOS / Linux
+source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create the database by running `database/setup.sql` in MySQL Workbench (or `SOURCE database/setup.sql;` in the MySQL shell). At the bottom of that file there is a commented block for creating a separate MySQL user, if you want one.
+## Set up the MySQL database
+
+1. Install MySQL Server and MySQL Workbench.
+2. Start the MySQL Server and open MySQL Workbench.
+3. Connect to your local MySQL server.
+4. Open the `database/setup.sql` file in MySQL Workbench.
+5. Execute the SQL script to create the database and required tables.
+6. Verify that the `mental_health_chatbot` database and its tables have been created successfully.
 
 Then copy `.env.example` to `.env` (`copy .env.example .env` on Windows, `cp .env.example .env` on macOS/Linux) and fill it in:
 
